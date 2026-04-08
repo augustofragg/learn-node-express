@@ -6,13 +6,13 @@ import { interferir } from '../middleware/interferir.js';
 const router = express.Router();
 
 // router.use(interferir)
-
-router.use('/produtos',produtosRouter);
-router.use('/voos',voosRouter);
-router.get('/ping',(req, res) => {
+router.get('/ping',async (req, res) => {
     // errorFunction();
     res.json({ pong: true })
 });
+
+router.use('/produtos',produtosRouter);
+router.use('/voos',voosRouter);
 
 router.get("/", (req, res) => {
     res.status(200).json({ data: "Hello World" })        
